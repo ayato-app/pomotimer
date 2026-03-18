@@ -1,0 +1,392 @@
+/* 全体基本設定 */
+body {
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: sans-serif;
+    transition: background-color 1s ease;
+}
+.container {
+    width: 100%;
+    max-width: 500px; /* PCでも広がりすぎないように制限 */
+    margin: 0 auto;
+    text-align: center;
+}
+#timer {
+    font-size: 5rem;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #333;
+}
+button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    margin: 5px;
+}
+#start { background-color: #28a745; color: white; }
+#stop { background-color: #dc3545; color: white; }
+#reset { background-color: #6c757d; color: white; }
+.settings {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-direction: column;
+}
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 300px; /* 広がりすぎ防止 */
+}
+
+.setting-row label {
+    font-weight: bold;
+    min-width: 60px; /* 「集中：」の幅を揃える */
+    text-align: right;
+}
+
+/* 入力欄と単位（分・秒）の並び */
+.input-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.input-container input {
+    width: 2000px;
+    padding: 0px;
+    height: 30px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 1.5rem;
+}
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    gap: 8px;
+}
+#model-label{
+    font-weight: bold;
+    color:#007bff;
+    margin-top: 10px;
+}
+#mode-container {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#mode-icon {
+    font-size: 4rem; /* ピクトグラムを大きく表示 */
+    margin-bottom: 5px;
+    transition: transform 0.3s ease; /* 少し動きを付ける */
+}
+
+#mode-label {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #555;
+}.controls button {
+    font-size: 1.5rem; /* アイコンを大きく */
+    width: 60px;      /* ボタンを正方形に近くする */
+    height: 60px;
+    border-radius: 50%; /* 丸いボタンにするとよりピクトグラムらしい */
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.controls button:hover {
+    transform: scale(1.1); /* ホバー時に少し大きくして操作感を出す */
+}
+#focus-min, #focus-sec, #break-min, #break-sec {
+    width: 45px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+}
+
+#set-time {
+    background-color: #007bff;
+    color: white;
+    padding: 5px 15px;
+    font-size: 0.9rem;
+}
+#timer {
+    font-variant-numeric: tabular-nums; /* 数字の幅を固定してガタつきを防止 */
+    transition: all 0.3s ease; /* 変化をなめらかに */
+}
+
+/* 集中モードと休憩モードで色をふわっと変える */
+.focus-mode #timer { color: #e74c3c; } /* 赤系 */
+.break-mode #timer { color: #2e9acc; } /* 緑系 */
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.animate-pop {
+    animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+body {
+    transition: background-color 1s ease; /* 1秒かけてゆっくり色を変える */
+}
+
+body.focus-bg { background-color: #fff5f5; } /* 集中時の薄い赤 */
+body.break-bg { background-color: #f5fff5; } /* 休憩時の薄い緑 */
+.controls button:active {
+    transform: scale(0.9); /* 押した瞬間に少し小さくする */
+}
+/* 円形タイマーのレスポンシブ化 */
+.timer-container {
+    position: relative;
+    width: 80vw;      /* 画面横幅の80%にする */
+    height: 80vw;     /* 正方形を維持 */
+    max-width: 400px; /* 最大サイズを制限 */
+    max-height: 400px;
+    margin: 0px auto;
+}
+
+.timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: scaleX(-1);
+}
+.timer-path-elapsed {
+    stroke-width: 4px;
+    stroke: #eee;
+    fill: none;
+}
+
+.timer-path-remaining {
+    stroke-width: 4px;
+    stroke-linecap: round;
+    transform: rotate(90deg);
+    transform-origin: center;
+    transition: stroke-dasharray 0.5s ease;
+    fill: none;
+    stroke: #28a745; /* 集中モードの色 */
+}
+
+/* 円の中央に要素を配置 */
+.timer-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#timer {
+    font-size: 2rem;
+    margin: 10px 0;
+}
+/* スマートフォン向けの調整 (@mediaクエリ) */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    #timer {
+        font-size: 1.5rem; /* スマホでは数字を少し小さく */
+    }
+
+    .settings {
+        display: flex;
+        flex-direction: column; /* 入力欄を縦に並べる */
+        gap: 10px;
+    }
+
+    .input-group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.9rem;
+    }
+
+    input[type="number"] {
+        width: 50px; /* 入力欄を押しやすく調整 */
+        padding: 8px;
+    }
+    
+    .controls button {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
+@media (max-width: 350px) {
+    .setting-row {
+        flex-direction: column; /* 非常に狭い時は縦に戻す */
+        gap: 5px;
+    }
+}
+/* タブレット・PC向け：左にタイマー、右に設定・記録 */
+@media (min-width: 768px) {
+    .container {
+        max-width: 1000px;
+        display: grid;
+        /* 左右の比率を調整（左55% : 右45%くらい） */
+        grid-template-columns: 1.2fr 0.8fr; 
+        gap: 40px;
+        align-items: center; /* 上下中央揃え */
+        padding: 40px;
+    }
+
+    h1 {
+        grid-column: 1 / span 2;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    /* 左側：タイマーを配置 */
+    .timer-container {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+        margin: 0;
+    }
+
+    /* 右側：設定と学習記録を縦に並べるグループ */
+    .right-panel {
+        grid-column: 2;
+        grid-row: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 20px; /* 設定と記録の間の隙間 */
+    }
+
+    /* 右側の要素の幅を調整 */
+    .settings, .formula-box {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    /* 統計エリア内の文字サイズを調整 */
+    .stat-item {
+        font-size: 1rem;
+        margin: 12px 0;
+    }
+}
+.formula-box {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #ffffff; /* 白背景 */
+    border: 2px solid #333;    /* はっきりした枠線 */
+    border-radius: 12px;       /* 角を丸く */
+    text-align: center;
+    width: 90%;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.stats-title {
+    font-size: 1.1rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #ccc; /* タイトルの下に点線 */
+    color: #555;
+}
+
+.stat-item {
+    margin: 10px 0;
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between; /* ラベルと時間を左右に振り分ける */
+    font-family: 'Courier New', Courier, monospace; /* 数式・計算機風のフォント */
+}
+
+#reset-stats {
+    margin-top: 15px;
+    padding: 5px 15px;
+    background-color: #f8f9fa;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#reset-stats:hover {
+    background-color: #eee;
+    color: #333;
+}
+/* ダークモード用のスタイル */
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+}
+
+/* ダークモード時のコンテナやボックスの装飾 */
+/* ダークモード時のタイマー文字（集中・休憩・残り時間）の色設定 */
+.dark-mode #mode-label,
+.dark-mode #timer {
+    color: #ffffff; /* 文字を白にする */
+}
+
+/* ついでにアイコン（✏️や☕）も少し明るく見やすくする場合 */
+.dark-mode #mode-icon {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+}
+/* ダークモード時のタイマーの背景円（薄いグレーの線） */
+.dark-mode .timer-path-elapsed {
+    stroke: #444; /* 暗いグレーにして背景に馴染ませる */
+}
+.dark-mode .formula-box {
+    background-color: #2d2d2d;
+    border-color: #555;
+}
+
+.dark-mode .stats-title {
+    color: #bbb;
+    border-bottom-color: #444;
+}
+
+.dark-mode input {
+    background-color: #333;
+    color: #fff;
+    border-color: #555;
+}
+
+/* モード切替ボタンのスタイル */
+#dark-mode-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px;
+    border-radius: 50%;
+    border: none;
+    background: #eee;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.dark-mode #dark-mode-toggle {
+    background: #444;
+}
